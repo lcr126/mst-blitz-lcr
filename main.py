@@ -66,7 +66,9 @@ def solve(data):
 
 
 def main():
-    names = [nm for nm in os.listdir(INPUT_DIR) if nm.endswith(".in")]
+    # Sorted so the choice is deterministic if /input ever holds more
+    # than the one case file the contract promises.
+    names = sorted(nm for nm in os.listdir(INPUT_DIR) if nm.endswith(".in"))
     in_name = names[0]
     case_id = in_name[:-3]
     with open(os.path.join(INPUT_DIR, in_name), "rb") as f:
